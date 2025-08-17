@@ -1,0 +1,52 @@
+
+{% load static %} 
+
+{% load i18n %} 
+
+
+{% block content %}
+    <center>
+        {% include 'vn/main.html' %}
+
+        <form class="d-flex" method=POST action="{% url 'vn:search'%}">
+            {% csrf_token %}
+            <input type="text" class="form_control" type="search" placeholder="Search for" aria-label="Search" name="searched">
+            {% comment %} <button class="btn-btn-outline-secondary" type="submit">Search</button> {% endcomment %}
+        </form>
+        <br>
+        {% if searched %}
+            <table>
+                <tbody>
+                    {% for x in searched %}
+                    <tr>
+                        <td>{{x.number}}</td>
+                        <td>{{x.full_name}}</td>
+                        <td>{{x.parent}}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table> 
+            {% comment %} {% for x in searched %}
+            <a class="dropdown-item" href="{% url 'vn:search' %}">{{ x }}</a><br>
+            {% endfor %} {% endcomment %}
+        {% endif %}
+
+        {% comment %} {% if searched %}
+            <h1> You search for {{searched}} </h1>
+            <br>
+            {% for searched in langnames %}
+                <a href="{% url 'search' LangName.id %}">
+                {{ searched }} </a><br>
+            {% endfor %}
+        {% else %}
+            <h3> Hi! You forgot to search </h3>
+        {% endif %} {% endcomment %}
+    </center>
+
+{% endblock %}
+{% comment %} 
+{% block scripts %}
+    <script>
+        $("#id_name").select2();
+    </script>
+{% endblock%} {% endcomment %}

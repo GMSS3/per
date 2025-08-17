@@ -1,0 +1,42 @@
+
+{% load static %} 
+
+{% load i18n %} 
+
+
+{% block content %}
+    {% include 'vn/main.html' %}
+    <div class="card-body">
+        <form method="POST" action="{% url 'vn:search' %}">
+            {% csrf_token %}
+            <div class="mb-6">
+                <input type="text" class="form_control" placeholder="Search for" name="searched">
+                <br>
+                {% if searched %}
+                    {% for x in searched %}
+                    <a class="dropdown-item" href="">{{ x }}</a><br>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </form>
+    </div> <br>
+    <div class="container">
+        <table>
+            <tbody>
+                {% for x in lw11 %}
+                <tr>
+                    <td class="px-6 py3">{{x.full_name}}</td>
+                    <td class="px-6 py3">{{x.parent}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table> 
+    </div>
+    {% endblock %}
+
+    {% block scripts %}
+    <script>
+
+    </script>
+    {% endblock%}
+
